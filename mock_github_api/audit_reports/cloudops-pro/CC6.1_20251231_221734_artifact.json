@@ -1,0 +1,105 @@
+{
+  "artifact_id": "04815737-fc7d-4fd1-9d4a-6c4b74820825",
+  "control_id": "CC6.1",
+  "control_name": "Logical and Physical Access Controls",
+  "period_start": "2025-10-02T22:17:34.894417",
+  "period_end": "2025-12-31T22:17:34.894417",
+  "evidence_items": [
+    "cloudops-pro-users-001",
+    "cloudops-pro-mfa-001",
+    "cloudops-pro-repos-001",
+    "cloudops-pro-logs-001"
+  ],
+  "verification_results": [
+    {
+      "evidence_id": "cloudops-pro-users-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "All users must have unique identifiers",
+        "No shared accounts exist",
+        "All users belong to organization domain"
+      ],
+      "rules_failed": [],
+      "notes": "Missing required fields: user_id, username, email, role, created_at",
+      "verified_at": "2025-12-31T22:17:34.892259"
+    },
+    {
+      "evidence_id": "cloudops-pro-mfa-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "100% of users have MFA enabled",
+        "MFA enforcement policy exists"
+      ],
+      "rules_failed": [],
+      "notes": "Missing required fields: user_id, mfa_enabled",
+      "verified_at": "2025-12-31T22:17:34.892458"
+    },
+    {
+      "evidence_id": "cloudops-pro-repos-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "Restrict who can push to matching branches"
+      ],
+      "rules_failed": [
+        "Default branch has protection enabled",
+        "Require pull request reviews before merging"
+      ],
+      "notes": "Missing required fields: branch; Only 0/3 repos have protection; Only 0/0 protected repos require reviews",
+      "verified_at": "2025-12-31T22:17:34.893815"
+    },
+    {
+      "evidence_id": "cloudops-pro-logs-001",
+      "status": "complete",
+      "rules_passed": [
+        "Logs exist for audit period",
+        "Failed login attempts are logged",
+        "Successful logins show MFA verification"
+      ],
+      "rules_failed": [],
+      "notes": "All checks passed",
+      "verified_at": "2025-12-31T22:17:34.894087"
+    }
+  ],
+  "control_mappings": [
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "cloudops-pro-users-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "CloudOps Pro maintains 0 active users with unique identifiers. All users have organizational email addresses. User access management controls are properly implemented.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:17:34.894199"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "cloudops-pro-mfa-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "MFA coverage is 0% (0/0 users). Gap identified: 0 user(s) without MFA. Immediate remediation required.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:17:34.894238"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "cloudops-pro-repos-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Critical gap: No repositories have branch protection enabled (3 total). Code changes are not subject to review controls. Immediate action required.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:17:34.894262"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "cloudops-pro-logs-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Access logs capture 20 user activity events. Logging demonstrates monitoring of system access. Note: Detailed authentication logs require GitHub Enterprise for complete coverage.",
+      "mapping_confidence": "high",
+      "mapped_at": "2025-12-31T22:17:34.894275"
+    }
+  ],
+  "summary": "This report documents compliance evidence for control CC6.1 (Logical and Physical Access Controls).\n\n**Evidence Collection:**\n- Collected 4 evidence items from automated sources\n- Evidence types: mfa_status, access_log, permission_config, user_list\n\n**Verification Status:**\n- 1/4 evidence items passed all automated verification rules\n- 1/4 mappings have high confidence ratings\n\n**Control Satisfaction:**\nEvidence demonstrates implementation of logical access controls including:\n- User access management and unique identifiers\n- Multi-factor authentication enforcement\n- Repository access controls and branch protection\n- Access logging and monitoring\n\n**Gaps Requiring Manual Review:**\n- Quarterly access review documentation (not automated)\n- Detailed audit log analysis for authentication events\n- Complete MFA policy documentation",
+  "generated_at": "2025-12-31T22:17:34.894556",
+  "agent_log": [
+    {
+      "timestamp": "2025-12-31T22:17:34.894354",
+      "message": "Mock audit for cloudops-pro"
+    }
+  ]
+}

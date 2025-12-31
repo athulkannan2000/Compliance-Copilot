@@ -1,0 +1,121 @@
+{
+  "artifact_id": "55577693-59d1-4fb9-8a38-2c43e2074ba8",
+  "control_id": "CC6.1",
+  "control_name": "Logical and Physical Access Controls",
+  "period_start": "2025-10-02T19:50:54.272003",
+  "period_end": "2025-12-31T19:50:54.272003",
+  "evidence_items": [
+    "demo-001",
+    "demo-002",
+    "demo-003",
+    "demo-004"
+  ],
+  "verification_results": [
+    {
+      "evidence_id": "demo-001",
+      "status": "complete",
+      "rules_passed": [
+        "All users have unique identifiers",
+        "No shared accounts exist",
+        "All users belong to organization domain"
+      ],
+      "rules_failed": [],
+      "notes": "All checks passed",
+      "verified_at": "2025-12-31T19:50:54.270945"
+    },
+    {
+      "evidence_id": "demo-002",
+      "status": "complete",
+      "rules_passed": [
+        "100% of users have MFA enabled",
+        "MFA enforcement policy exists"
+      ],
+      "rules_failed": [],
+      "notes": "All checks passed",
+      "verified_at": "2025-12-31T19:50:54.270973"
+    },
+    {
+      "evidence_id": "demo-003",
+      "status": "complete",
+      "rules_passed": [
+        "Default branch has protection enabled",
+        "Require pull request reviews before merging",
+        "Restrict who can push to matching branches"
+      ],
+      "rules_failed": [],
+      "notes": "All checks passed",
+      "verified_at": "2025-12-31T19:50:54.270988"
+    },
+    {
+      "evidence_id": "demo-004",
+      "status": "incomplete",
+      "rules_passed": [
+        "Logs exist for audit period"
+      ],
+      "rules_failed": [
+        "Failed login attempts are logged",
+        "Successful logins show MFA verification"
+      ],
+      "notes": "Manual verification required for authentication event details",
+      "verified_at": "2025-12-31T19:50:54.271000"
+    }
+  ],
+  "control_mappings": [
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "demo-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "The organization maintains a user directory with 3 active users, each with unique identifiers and organizational email addresses. No shared or generic accounts were identified, demonstrating proper user access management practices.",
+      "mapping_confidence": "high",
+      "mapped_at": "2025-12-31T19:50:54.271689"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "demo-002",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Multi-factor authentication is enforced organization-wide with 100% compliance (3/3 users). This demonstrates strong authentication controls protecting system access from unauthorized use.",
+      "mapping_confidence": "high",
+      "mapped_at": "2025-12-31T19:50:54.271723"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "demo-003",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Repository access controls are properly configured with branch protection on all analyzed repositories (2/2). Protection rules enforce code review requirements (1-2 approvers) and status checks before merging, demonstrating logical access security over code assets.",
+      "mapping_confidence": "high",
+      "mapped_at": "2025-12-31T19:50:54.271735"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "demo-004",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Access logs capture user activity including code commits and pull requests. However, detailed authentication event logging requires GitHub Enterprise audit logs for complete visibility into login attempts and MFA verification. Current evidence provides partial coverage.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T19:50:54.271743"
+    }
+  ],
+  "summary": "This report documents compliance evidence for control CC6.1 (Logical and Physical Access Controls).\n\n**Evidence Collection:**\n- Collected 4 evidence items from automated sources\n- Evidence types: access_log, permission_config, user_list, mfa_status\n\n**Verification Status:**\n- 3/4 evidence items passed all automated verification rules\n- 3/4 mappings have high confidence ratings\n\n**Control Satisfaction:**\nEvidence demonstrates implementation of logical access controls including:\n- User access management and unique identifiers\n- Multi-factor authentication enforcement\n- Repository access controls and branch protection\n- Access logging and monitoring\n\n**Gaps Requiring Manual Review:**\n- Quarterly access review documentation (not automated)\n- Detailed audit log analysis for authentication events\n- Complete MFA policy documentation",
+  "generated_at": "2025-12-31T19:50:54.272192",
+  "agent_log": [
+    {
+      "timestamp": "2025-12-31T19:50:54.271871",
+      "message": "Demo execution started"
+    },
+    {
+      "timestamp": "2025-12-31T19:50:54.271901",
+      "message": "Evidence collection simulated"
+    },
+    {
+      "timestamp": "2025-12-31T19:50:54.271912",
+      "message": "Verification completed"
+    },
+    {
+      "timestamp": "2025-12-31T19:50:54.271922",
+      "message": "Mapping completed"
+    },
+    {
+      "timestamp": "2025-12-31T19:50:54.271933",
+      "message": "Report generation in progress"
+    }
+  ]
+}

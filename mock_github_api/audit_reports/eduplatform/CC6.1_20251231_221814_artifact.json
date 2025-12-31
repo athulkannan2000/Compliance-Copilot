@@ -1,0 +1,105 @@
+{
+  "artifact_id": "c35eea5a-f261-401b-8511-9c87e975092c",
+  "control_id": "CC6.1",
+  "control_name": "Logical and Physical Access Controls",
+  "period_start": "2025-10-02T22:18:14.006755",
+  "period_end": "2025-12-31T22:18:14.006755",
+  "evidence_items": [
+    "eduplatform-users-001",
+    "eduplatform-mfa-001",
+    "eduplatform-repos-001",
+    "eduplatform-logs-001"
+  ],
+  "verification_results": [
+    {
+      "evidence_id": "eduplatform-users-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "All users must have unique identifiers",
+        "No shared accounts exist",
+        "All users belong to organization domain"
+      ],
+      "rules_failed": [],
+      "notes": "Missing required fields: user_id, username, email, role, created_at",
+      "verified_at": "2025-12-31T22:18:14.006224"
+    },
+    {
+      "evidence_id": "eduplatform-mfa-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "100% of users have MFA enabled",
+        "MFA enforcement policy exists"
+      ],
+      "rules_failed": [],
+      "notes": "Missing required fields: user_id, mfa_enabled",
+      "verified_at": "2025-12-31T22:18:14.006327"
+    },
+    {
+      "evidence_id": "eduplatform-repos-001",
+      "status": "incomplete",
+      "rules_passed": [
+        "Restrict who can push to matching branches"
+      ],
+      "rules_failed": [
+        "Default branch has protection enabled",
+        "Require pull request reviews before merging"
+      ],
+      "notes": "Missing required fields: branch; Only 0/2 repos have protection; Only 0/0 protected repos require reviews",
+      "verified_at": "2025-12-31T22:18:14.006449"
+    },
+    {
+      "evidence_id": "eduplatform-logs-001",
+      "status": "complete",
+      "rules_passed": [
+        "Logs exist for audit period",
+        "Failed login attempts are logged",
+        "Successful logins show MFA verification"
+      ],
+      "rules_failed": [],
+      "notes": "All checks passed",
+      "verified_at": "2025-12-31T22:18:14.006537"
+    }
+  ],
+  "control_mappings": [
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "eduplatform-users-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "EduPlatform maintains 0 active users with unique identifiers. All users have organizational email addresses. User access management controls are properly implemented.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:18:14.006619"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "eduplatform-mfa-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "MFA coverage is 0% (0/0 users). Gap identified: 0 user(s) without MFA. Immediate remediation required.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:18:14.006653"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "eduplatform-repos-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Critical gap: No repositories have branch protection enabled (2 total). Code changes are not subject to review controls. Immediate action required.",
+      "mapping_confidence": "medium",
+      "mapped_at": "2025-12-31T22:18:14.006674"
+    },
+    {
+      "control_id": "CC6.1",
+      "evidence_id": "eduplatform-logs-001",
+      "control_statement": "The entity implements logical access security software, infrastructure, and architectures over protected information assets to protect them from security events to meet the entity's objectives.",
+      "evidence_summary": "Access logs capture 20 user activity events. Logging demonstrates monitoring of system access. Note: Detailed authentication logs require GitHub Enterprise for complete coverage.",
+      "mapping_confidence": "high",
+      "mapped_at": "2025-12-31T22:18:14.006687"
+    }
+  ],
+  "summary": "This report documents compliance evidence for control CC6.1 (Logical and Physical Access Controls).\n\n**Evidence Collection:**\n- Collected 4 evidence items from automated sources\n- Evidence types: permission_config, user_list, access_log, mfa_status\n\n**Verification Status:**\n- 1/4 evidence items passed all automated verification rules\n- 1/4 mappings have high confidence ratings\n\n**Control Satisfaction:**\nEvidence demonstrates implementation of logical access controls including:\n- User access management and unique identifiers\n- Multi-factor authentication enforcement\n- Repository access controls and branch protection\n- Access logging and monitoring\n\n**Gaps Requiring Manual Review:**\n- Quarterly access review documentation (not automated)\n- Detailed audit log analysis for authentication events\n- Complete MFA policy documentation",
+  "generated_at": "2025-12-31T22:18:14.006871",
+  "agent_log": [
+    {
+      "timestamp": "2025-12-31T22:18:14.006706",
+      "message": "Mock audit for eduplatform"
+    }
+  ]
+}
