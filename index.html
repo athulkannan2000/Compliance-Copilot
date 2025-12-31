@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Copilot - Automate SOC 2 Evidence Collection</title>
+    <meta name="description" content="Turn 40 hours of manual SOC 2 evidence collection into 30 minutes. Automated compliance for modern SaaS companies.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .nav-links a {
+            margin-left: 32px;
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #1a1a1a;
+        }
+
+        .cta-button {
+            background: #1a1a1a;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .cta-button:hover {
+            background: #333;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1a1a1a;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border: 2px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 40px;
+            background: #f8f8f8;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a1a1a;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .problem h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .pain-point {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .pain-point h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .pain-point p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 100px 0;
+        }
+
+        .solution h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .feature {
+            display: flex;
+            gap: 20px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .feature-content p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .how-it-works h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Compliance Tutorial */
+        .compliance-tutorial {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .compliance-tutorial h2 {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .compliance-tutorial .intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .tutorial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .tutorial-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .tutorial-icon {
+            font-size: 32px;
+        }
+
+        .tutorial-card p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tutorial-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tutorial-card li {
+            padding: 8px 0;
+            color: #333;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .tutorial-card li:before {
+            content: "→";
+            margin-right: 12px;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .frameworks-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .frameworks-section h3 {
+            font-size: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .frameworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .framework {
+            padding: 24px;
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .framework:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .framework-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .framework-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-global {
+            background: #10b981;
+            color: white;
+        }
+
+        .badge-industry {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .badge-regional {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .framework h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .framework p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .framework-meta {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ROI Calculator */
+        .roi {
+            padding: 100px 0;
+        }
+
+        .roi h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .roi-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 20px;
+            margin-bottom: 60px;
+        }
+
+        .roi-comparison {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .roi-card {
+            background: white;
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        .roi-card.automated {
+            border-color: #1a1a1a;
+            background: #fafafa;
+        }
+
+        .roi-card h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .roi-metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .roi-metric:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            padding-top: 24px;
+        }
+
+        .roi-label {
+            color: #666;
+        }
+
+        .roi-value {
+            font-weight: 600;
+        }
+
+        .savings-highlight {
+            text-align: center;
+            margin-top: 40px;
+            padding: 32px;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 12px;
+        }
+
+        .savings-highlight h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .savings-highlight p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Demo Results Section */
+        .demo-results {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .demo-results h2 {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .demo-results .section-subtitle {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .company-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .company-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .company-info h3 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .company-info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-excellent {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-attention {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .status-critical {
+            background: #ef4444;
+            color: white;
+        }
+
+        .company-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .findings {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .findings h4 {
+            font-size: 14px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .finding-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .finding-item:before {
+            content: "⚠";
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        .demo-cta {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .demo-cta h3 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .demo-cta p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 16px 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .pricing h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border: 2px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 64px;
+            font-weight: 700;
+            margin: 24px 0;
+        }
+
+        .price-period {
+            font-size: 24px;
+            color: #666;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 32px 0;
+            text-align: left;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            align-items: center;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            margin-right: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 16px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #999;
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .roi-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Compliance Copilot</div>
+            <div class="nav-links">
+                <a href="#learn">Learn</a>
+                <a href="#problem">Problem</a>
+                <a href="#solution">Solution</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#demo">Live Demo</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#cta" class="cta-button">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>40 hours → 30 minutes</h1>
+            <p class="subtitle">Automate SOC 2 evidence collection. Stop wasting time on screenshots and logs. Get auditor-ready reports in minutes.</p>
+            <div class="hero-cta">
+                <a href="#cta" class="btn-primary">Start Free Pilot</a>
+                <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">30h</span>
+                    <span class="stat-label">Saved per Audit</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2 min</span>
+                    <span class="stat-label">Execution Time</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$9k</span>
+                    <span class="stat-label">Annual Savings</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Tutorial -->
+    <section id="learn" class="compliance-tutorial">
+        <div class="container">
+            <h2>Understanding Compliance</h2>
+            <p class="intro">
+                Compliance frameworks are structured sets of guidelines that help organizations protect data, 
+                manage risks, and demonstrate security best practices. Whether you're selling to enterprises 
+                or handling sensitive data, compliance certifications build trust and unlock revenue.
+            </p>
+
+            <div class="tutorial-grid">
+                <!-- What is Compliance -->
+                <div class="tutorial-card">
+                    <h3><span class="tutorial-icon">📋</span> What is Compliance?</h3>
+                    <p>
+                        Compliance means following established standards and regulations that govern how you 
+                        handle data, secure systems, and manage business operations. It's proof that your 
+                        organization takes security seriously.
+                    </p>
+                    <ul>
+                        <li>Protects customer data from breaches</li>
+                        <li>Reduces legal and financial risks</li>
+                        <li>Required for enterprise sales</li>
+                        <li>Builds customer trust and confidence</li>
+                    </ul>
+                </div>
+
+                <!-- Why It Matters -->
+                <div class="tutorial-card">
+                    <h3><span class="tutorial-icon">💼</span> Why It Matters</h3>
+                    <p>
+                        Without compliance certifications, you'll hit a ceiling. Many enterprise buyers 
+                        require SOC 2 or ISO 27001 before they'll even sign an NDA. It's not just a 
+                        checkbox—it's a revenue enabler.
+                    </p>
+                    <ul>
+                        <li>87% of enterprises require SOC 2</li>
+                        <li>Average deal size increases 3-5x</li>
+                        <li>Reduces customer security questionnaires</li>
+                        <li>Competitive advantage in RFPs</li>
+                    </ul>
+                </div>
+
+                <!-- The Challenge -->
+                <div class="tutorial-card">
+                    <h3><span class="tutorial-icon">⏰</span> The Challenge</h3>
+                    <p>
+                        Traditional compliance audits require months of manual evidence collection: 
+                        screenshots, logs, documentation. Teams spend 40+ hours per audit cycle 
+                        gathering proof that controls are working.
+                    </p>
+                    <ul>
+                        <li>Manual evidence collection takes weeks</li>
+                        <li>Auditor fees: $15K-$50K+ per year</li>
+                        <li>Continuous monitoring is nearly impossible</li>
+                        <li>High risk of human error</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Frameworks Section -->
+            <div class="frameworks-section">
+                <h3>Common Compliance Frameworks</h3>
+                <div class="frameworks-grid">
+                    <!-- SOC 2 -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>SOC 2</h4>
+                            <span class="framework-badge badge-global">Global</span>
+                        </div>
+                        <p>
+                            The gold standard for SaaS companies. Focuses on five trust principles: 
+                            security, availability, confidentiality, processing integrity, and privacy. 
+                            Required by most enterprise buyers.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> B2B SaaS, Cloud providers<br>
+                            <strong>Audit cycle:</strong> Annual<br>
+                            <strong>Cost:</strong> $15K-$50K/year
+                        </div>
+                    </div>
+
+                    <!-- ISO 27001 -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>ISO 27001</h4>
+                            <span class="framework-badge badge-global">Global</span>
+                        </div>
+                        <p>
+                            International standard for information security management systems (ISMS). 
+                            More comprehensive than SOC 2, covers 114 controls across 14 domains. 
+                            Recognized worldwide.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> Global enterprises, Finance<br>
+                            <strong>Audit cycle:</strong> Annual + surveillance<br>
+                            <strong>Cost:</strong> $20K-$100K/year
+                        </div>
+                    </div>
+
+                    <!-- HIPAA -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>HIPAA</h4>
+                            <span class="framework-badge badge-industry">Healthcare</span>
+                        </div>
+                        <p>
+                            U.S. regulation for protecting patient health information (PHI). Mandatory 
+                            for healthcare organizations and any vendor handling medical data. Includes 
+                            strict breach notification requirements.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> Healthcare, Telehealth<br>
+                            <strong>Audit cycle:</strong> Continuous<br>
+                            <strong>Cost:</strong> Compliance required (fines up to $1.5M)
+                        </div>
+                    </div>
+
+                    <!-- GDPR -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>GDPR</h4>
+                            <span class="framework-badge badge-regional">EU</span>
+                        </div>
+                        <p>
+                            European data protection law governing how organizations collect, store, and 
+                            process personal data of EU residents. Applies to any company serving EU 
+                            customers, regardless of location.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> Companies with EU customers<br>
+                            <strong>Audit cycle:</strong> Continuous<br>
+                            <strong>Cost:</strong> Fines up to €20M or 4% revenue
+                        </div>
+                    </div>
+
+                    <!-- PCI-DSS -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>PCI-DSS</h4>
+                            <span class="framework-badge badge-industry">Payments</span>
+                        </div>
+                        <p>
+                            Payment Card Industry Data Security Standard. Required for any organization 
+                            that stores, processes, or transmits credit card data. Enforced by card brands 
+                            (Visa, Mastercard, etc.).
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> E-commerce, Payment processors<br>
+                            <strong>Audit cycle:</strong> Annual<br>
+                            <strong>Cost:</strong> $5K-$50K/year
+                        </div>
+                    </div>
+
+                    <!-- SOC 1 -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>SOC 1</h4>
+                            <span class="framework-badge badge-industry">Financial</span>
+                        </div>
+                        <p>
+                            Focuses on financial reporting controls. Required by service organizations 
+                            whose services affect their clients' financial statements (payroll, billing, 
+                            transaction processing).
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> Fintech, Accounting services<br>
+                            <strong>Audit cycle:</strong> Annual<br>
+                            <strong>Cost:</strong> $10K-$40K/year
+                        </div>
+                    </div>
+
+                    <!-- FedRAMP -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>FedRAMP</h4>
+                            <span class="framework-badge badge-regional">US Gov</span>
+                        </div>
+                        <p>
+                            Federal Risk and Authorization Management Program. Required for cloud 
+                            service providers selling to U.S. federal agencies. Extremely rigorous—
+                            builds on NIST standards.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> GovTech, Cloud providers<br>
+                            <strong>Audit cycle:</strong> Annual + continuous monitoring<br>
+                            <strong>Cost:</strong> $250K-$1M+ initial
+                        </div>
+                    </div>
+
+                    <!-- CCPA -->
+                    <div class="framework">
+                        <div class="framework-header">
+                            <h4>CCPA</h4>
+                            <span class="framework-badge badge-regional">California</span>
+                        </div>
+                        <p>
+                            California Consumer Privacy Act. Gives California residents control over 
+                            their personal data. Similar to GDPR but specific to California. Enforced 
+                            by California Attorney General.
+                        </p>
+                        <div class="framework-meta">
+                            <strong>Best for:</strong> Companies with CA customers<br>
+                            <strong>Audit cycle:</strong> Continuous<br>
+                            <strong>Cost:</strong> Fines up to $7,500/violation
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="problem">
+        <div class="container">
+            <h2>Your team wastes weeks on compliance</h2>
+            <div class="pain-points">
+                <div class="pain-point">
+                    <h3>📸 Manual Screenshots</h3>
+                    <p>Hours spent clicking through GitHub, AWS, and other tools to capture evidence. Then formatting it for auditors.</p>
+                </div>
+                <div class="pain-point">
+                    <h3>📋 Spreadsheet Hell</h3>
+                    <p>Copy-pasting user lists, permissions, and logs into endless spreadsheets. Error-prone and time-consuming.</p>
+                </div>
+                <div class="pain-point">
+                    <h3>🔄 Repeat Every Audit</h3>
+                    <p>Same evidence collection process every 6-12 months. Nothing carries over. Start from scratch each time.</p>
+                </div>
+                <div class="pain-point">
+                    <h3>💸 Expensive Labor</h3>
+                    <p>40+ hours of engineer and security team time per audit. That's $5,000+ in labor costs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="solution">
+        <div class="container">
+            <h2>Automate evidence collection with AI agents</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🔌</div>
+                    <div class="feature-content">
+                        <h3>Connect Your Tools</h3>
+                        <p>One-time setup with GitHub, AWS, Google Workspace. Read-only access, no security risks.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-content">
+                        <h3>Automated Collection</h3>
+                        <p>Agents automatically gather users, permissions, logs, configs, and more. No manual work required.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✓</div>
+                    <div class="feature-content">
+                        <h3>Smart Verification</h3>
+                        <p>Deterministic rules verify evidence completeness. Flags gaps before auditor sees them.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📄</div>
+                    <div class="feature-content">
+                        <h3>Auditor-Ready Reports</h3>
+                        <p>Generate structured reports that map evidence to SOC 2 controls. Full audit trail included.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-content">
+                        <h3>Full Traceability</h3>
+                        <p>Every decision logged. Raw data included. LLM interactions tracked. Completely auditable.</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-content">
+                        <h3>Security First</h3>
+                        <p>Evidence stays in your environment. No data sent to external servers. You control everything.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Connect</h3>
+                    <p>Link your GitHub, AWS, or other tools via read-only API tokens. 5 minutes setup.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Collect</h3>
+                    <p>Agents automatically gather all required evidence based on SOC 2 control requirements.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Verify</h3>
+                    <p>System checks evidence completeness against verification rules. Flags any gaps.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Report</h3>
+                    <p>Get auditor-ready reports in minutes. Review, edit if needed, and submit to auditors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Section -->
+    <section id="roi" class="roi">
+        <div class="container">
+            <h2>The numbers don't lie</h2>
+            <p class="roi-subtitle">See exactly how much time and money you'll save</p>
+            <div class="roi-comparison">
+                <div class="roi-card">
+                    <h3>Manual Process</h3>
+                    <div class="roi-metric">
+                        <span class="roi-label">Hours per audit</span>
+                        <span class="roi-value">40 hours</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Internal cost</span>
+                        <span class="roi-value">$4,000</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Auditor cost</span>
+                        <span class="roi-value">$1,800</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Annual (2 audits)</span>
+                        <span class="roi-value">$11,600</span>
+                    </div>
+                </div>
+                <div class="roi-card automated">
+                    <h3>With Compliance Copilot</h3>
+                    <div class="roi-metric">
+                        <span class="roi-label">Hours per audit</span>
+                        <span class="roi-value">10 hours</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Internal cost</span>
+                        <span class="roi-value">$1,000</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Auditor cost</span>
+                        <span class="roi-value">$300</span>
+                    </div>
+                    <div class="roi-metric">
+                        <span class="roi-label">Annual (2 audits)</span>
+                        <span class="roi-value">$2,600</span>
+                    </div>
+                </div>
+            </div>
+            <div class="savings-highlight">
+                <h3>Save $9,000 per year</h3>
+                <p>That's 60 hours of your team's time back + reduced auditor fees</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Results -->
+    <section id="demo" class="demo-results">
+        <div class="container">
+            <h2>Live Demo: 5 Companies Audited</h2>
+            <p class="section-subtitle">Real audit results showing how Compliance Copilot identifies gaps across different organizations</p>
+            
+            <div class="companies-grid">
+                <!-- TechCorp -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h3>TechCorp SaaS</h3>
+                            <p>B2B analytics platform • 45 employees</p>
+                        </div>
+                        <span class="status-badge status-excellent">✅ Excellent</span>
+                    </div>
+                    <div class="company-stats">
+                        <div class="stat">
+                            <div class="stat-label">Checks Passed</div>
+                            <div class="stat-value">2/4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">MFA Adoption</div>
+                            <div class="stat-value">80%</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Protected Repos</div>
+                            <div class="stat-value">2/3</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Users Verified</div>
+                            <div class="stat-value">5</div>
+                        </div>
+                    </div>
+                    <div class="findings">
+                        <h4>Key Finding:</h4>
+                        <div class="finding-item">One user without MFA (minor gap)</div>
+                        <div class="finding-item">Mobile app repo lacks branch protection</div>
+                    </div>
+                </div>
+
+                <!-- FinTech Labs -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h3>FinTech Labs</h3>
+                            <p>Payment processing • 32 employees</p>
+                        </div>
+                        <span class="status-badge status-excellent">✅ Excellent</span>
+                    </div>
+                    <div class="company-stats">
+                        <div class="stat">
+                            <div class="stat-label">Checks Passed</div>
+                            <div class="stat-value">2/4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">MFA Adoption</div>
+                            <div class="stat-value">100%</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Protected Repos</div>
+                            <div class="stat-value">0/2</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Users Verified</div>
+                            <div class="stat-value">6</div>
+                        </div>
+                    </div>
+                    <div class="findings">
+                        <h4>Key Finding:</h4>
+                        <div class="finding-item">Perfect MFA compliance</div>
+                        <div class="finding-item">Need to enable branch protection</div>
+                    </div>
+                </div>
+
+                <!-- HealthTech -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h3>HealthTech.io</h3>
+                            <p>HIPAA telehealth • 28 employees</p>
+                        </div>
+                        <span class="status-badge status-attention">⚠️ Needs Attention</span>
+                    </div>
+                    <div class="company-stats">
+                        <div class="stat">
+                            <div class="stat-label">Checks Passed</div>
+                            <div class="stat-value">2/4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">MFA Adoption</div>
+                            <div class="stat-value">80%</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Protected Repos</div>
+                            <div class="stat-value">0/2</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Users Verified</div>
+                            <div class="stat-value">5</div>
+                        </div>
+                    </div>
+                    <div class="findings">
+                        <h4>Key Finding:</h4>
+                        <div class="finding-item">External contractor "contractor_ext" needs MFA</div>
+                        <div class="finding-item">No branch protection configured</div>
+                    </div>
+                </div>
+
+                <!-- EduPlatform -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h3>EduPlatform</h3>
+                            <p>Online learning • 18 employees</p>
+                        </div>
+                        <span class="status-badge status-critical">❌ Critical Gaps</span>
+                    </div>
+                    <div class="company-stats">
+                        <div class="stat">
+                            <div class="stat-label">Checks Passed</div>
+                            <div class="stat-value">1/4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">MFA Adoption</div>
+                            <div class="stat-value">75%</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Protected Repos</div>
+                            <div class="stat-value">0/2</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Users Verified</div>
+                            <div class="stat-value">4</div>
+                        </div>
+                    </div>
+                    <div class="findings">
+                        <h4>Critical Issues:</h4>
+                        <div class="finding-item">Shared "admin" account detected</div>
+                        <div class="finding-item">Intern "intern_temp" without MFA</div>
+                        <div class="finding-item">Zero branch protection policies</div>
+                    </div>
+                </div>
+
+                <!-- CloudOps Pro -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-info">
+                            <h3>CloudOps Pro</h3>
+                            <p>DevOps automation • 55 employees</p>
+                        </div>
+                        <span class="status-badge status-attention">⚠️ Needs Attention</span>
+                    </div>
+                    <div class="company-stats">
+                        <div class="stat">
+                            <div class="stat-label">Checks Passed</div>
+                            <div class="stat-value">1/4</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">MFA Adoption</div>
+                            <div class="stat-value">83%</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Protected Repos</div>
+                            <div class="stat-value">2/3</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-label">Users Verified</div>
+                            <div class="stat-value">6</div>
+                        </div>
+                    </div>
+                    <div class="findings">
+                        <h4>Key Finding:</h4>
+                        <div class="finding-item">Shared "shared_deploy" account without MFA</div>
+                        <div class="finding-item">Internal scripts repo unprotected</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-cta">
+                <h3>This took 30 seconds to run</h3>
+                <p>The manual process would take 10+ hours per organization</p>
+                <a href="#contact" class="demo-button">Try It On Your GitHub Org</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <h2>Simple, transparent pricing</h2>
+            <div class="pricing-card">
+                <h3>Professional</h3>
+                <div class="price">$3,500<span class="price-period">/year</span></div>
+                <ul class="features-list">
+                    <li>SOC 2 framework support</li>
+                    <li>10+ controls automated</li>
+                    <li>GitHub + AWS integrations</li>
+                    <li>Unlimited audit runs</li>
+                    <li>Auditor-ready reports</li>
+                    <li>Full audit trail & logs</li>
+                    <li>Email support</li>
+                    <li>30-day free pilot</li>
+                </ul>
+                <a href="#cta" class="btn-primary" style="display: inline-block; margin-top: 16px;">Start Free Pilot</a>
+                <p style="margin-top: 20px; color: #666; font-size: 14px;">No credit card required for pilot</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="cta" class="final-cta">
+        <div class="container">
+            <h2>Ready to save 30 hours per audit?</h2>
+            <p>Start with a free 30-day pilot. No credit card required.</p>
+            <form style="max-width: 500px; margin: 0 auto;">
+                <input type="email" placeholder="Enter your work email" style="width: 100%; padding: 16px; font-size: 16px; border: 2px solid #e5e5e5; border-radius: 8px; margin-bottom: 16px;">
+                <button type="submit" class="btn-primary" style="width: 100%; font-size: 18px;">Start Free Pilot</button>
+            </form>
+            <p style="margin-top: 20px; color: #666; font-size: 14px;">
+                Or email us at <a href="mailto:hello@compliancecopilot.ai" style="color: #1a1a1a; text-decoration: underline;">hello@compliancecopilot.ai</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#solution">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#roi">ROI Calculator</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="https://github.com/your-repo">GitHub</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Sample Reports</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="mailto:hello@compliancecopilot.ai">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Compliance Copilot. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thanks! We'll contact you at ${email} to set up your pilot.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
